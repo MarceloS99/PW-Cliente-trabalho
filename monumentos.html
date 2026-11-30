@@ -46,10 +46,27 @@
 
         <section class="mb-5" aria-labelledby="titulo-locais">
             <h2 id="titulo-locais" class="h4 fw-bold mb-4">Monumentos em Destaque</h2>
-            
+            <div id="zona-filtros" class="card p-3 mb-4 shadow-sm">
+            <div class="row g-2 align-items-center">
+            <div class="col-md-6">
+                <label for="campo-pesquisa" class="form-label fw-bold mb-1">Pesquisar monumentos:</label>
+                <input type="search" id="campo-pesquisa" class="form-control" placeholder="Ex.: Ponte, Ribeira, Francesinha...">
+            </div>
+            <div class="col-md-6">
+                <span class="form-label fw-bold d-block mb-1">Filtrar por margem:</span>
+                <div class="btn-group" role="group" aria-label="Filtrar por margem do Douro">
+                    <button type="button" class="btn btn-outline-primary active" data-filtro="todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="btn btn-outline-primary" data-filtro="gaia" aria-pressed="false">Vila Nova de Gaia</button>
+                    <button type="button" class="btn btn-outline-primary" data-filtro="porto" aria-pressed="false">Porto</button>
+                </div>
+            </div>
+            </div>
+        </div>
+            <p id="contador-resultados" class="small text-muted mt-2 mb-0" aria-live="polite"></p>
+        </div>
             <!-- Grelha Bootstrap aplicada aos 3 monumentos com informação histórica e prática -->
-            <div class="row g-4">
-                <div class="col-12 col-md-6 col-lg-4">
+                <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4 item-filtravel" data-local="gaia">
                     <article class="p-3 bg-white rounded shadow-sm h-100 d-flex flex-column">
                         <div class="mb-2">
                             <span class="badge badge-gaia">Vila Nova de Gaia</span>
@@ -70,7 +87,7 @@
                     </article>
                 </div>
 
-                <div class="col-12 col-md-6 col-lg-4">
+                <div class="col-12 col-md-6 col-lg-4 item-filtravel" data-local="porto">
                     <article class="p-3 bg-white rounded shadow-sm h-100 d-flex flex-column">
                         <div class="mb-2">
                             <span class="badge badge-porto">Porto</span>
@@ -91,7 +108,7 @@
                     </article>
                 </div>
 
-                <div class="col-12 col-md-12 col-lg-4">
+                <div class="col-12 col-md-12 col-lg-4 item-filtravel" data-local="porto">
                     <article class="p-3 bg-white rounded shadow-sm h-100 d-flex flex-column">
                         <div class="mb-2">
                             <span class="badge badge-porto">Porto</span>
@@ -179,5 +196,6 @@
     <script 
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
     </script>
+    <script src="script.js"></script>
 </body>
 </html>
