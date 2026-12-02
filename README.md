@@ -5,7 +5,7 @@ Trabalho Prático de Programação Web – Cliente (ISLA Gaia): Guia turístico 
 * **Unidade Curricular:** Programação Web – Cliente [15791]
 * **Instituição:** ISLA Gaia
 * **Docente:** José Augusto de Araújo Monteiro
-* **URL Público:** `https://marcelos99.github.io/PW-Cliente-trabalho/`
+* **URL Público:** `https://descobrirgaiaporto.vercel.app`
 * **Artigo Científico (PDF):** Disponível na raiz do repositório (`Artigo_Acessibilidade_Porto_Gaia.pdf`) e na página `acessibilidade.html`.
 
 ---
@@ -51,7 +51,7 @@ O ficheiro `script.js` implementa quatro funcionalidades interativas sem erros n
 ## 5. Instruções de Utilização e Execução
 
 ### Acesso Online (Recomendado)
-1. Aceder diretamente ao portal publicado em: `https://marcelos99.github.io/PW-Cliente-trabalho/`
+1. Aceder diretamente ao portal publicado em: `https://descobrirgaiaporto.vercel.app`
 2. Utilizar a barra superior de **Acessibilidade rápida** (`A-`, `A`, `A+` e **Alto Contraste**) para adaptar a leitura em qualquer página.
 3. Na página **Monumentos**, utilizar o campo de pesquisa ou os botões de filtro (`Todos`, `Vila Nova de Gaia`, `Porto`) para filtrar os locais.
 4. Na página **Roteiros**, configurar o número de visitantes e experiências para calcular o orçamento e duração estimados.
