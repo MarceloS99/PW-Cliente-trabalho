@@ -233,7 +233,7 @@ function iniciarFiltroCartoes() {
         if (contadorResultados) {
             contadorResultados.textContent = visiveis === 1
                 ? "1 resultado encontrado."
-                : ` ${visiveis} resultados encontrados. ⁠`;
+                : `${visiveis} resultados encontrados.`;
         }
     };
 

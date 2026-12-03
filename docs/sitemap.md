@@ -48,4 +48,4 @@ LIGACOES
 --------
 Inicio      -> Monumentos, Gastronomia
 Monumentos  -> Inicio, Gastronomia
-Gastronomia -> Inicio, MonumentosS
+Gastronomia -> Inicio, Monumentos
