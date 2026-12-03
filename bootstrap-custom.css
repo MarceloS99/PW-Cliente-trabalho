@@ -1,3 +1,422 @@
+/* 
+   Descobrir Gaia & Porto — Folha de Estilos Principal 
+   Etapa 3 (E3) — CSS Base, Identidade Visual e Acessibilidade
+*/
+
+/* 1. Variáveis Globais (:root) — Paleta de Cores e Tipografia */
+:root {
+  --cor-primaria: #1A365D;      /* Azul Douro */
+  --cor-secundaria: #975A16;    /* Dourado Vinho do Porto */
+  --cor-fundo: #F7FAFC;         /* Fundo Neutro Suave */
+  --cor-texto: #1A202C;         /* Grafite Escuro */
+  --cor-granito: #4A5568;       /* Cinzento Granito */
+  --cor-branca: #FFFFFF;        /* Branco Puro */
+  
+  --fonte-principal: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --raio-borda: 12px;           /* Cantos arredondados */
+}
+
+/* 2. Reset Básico e Estrutura Geral (Regras 1 a 3) */
+* ⁠{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Espaçamento consistente para secções e artigos */
+section, article {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: var(--cor-branca);
+  border-radius: var(--raio-borda);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+body {
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* 3. Cabeçalho e Navegação Global (Regras 4 a 7) */
+header {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branca);
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--cor-branca);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  color: var(--cor-branca);
+  border-bottom: 2px solid var(--cor-secundaria);
+}
+nav a.ativo {
+  color: var(--cor-secundaria);
+  font-weight: 700;
+  border-bottom: 2px solid var(--cor-secundaria);
+}
+
+/* Personalização da Caixa do Índice do Artigo */
+nav[aria-label="Índice do Artigo"] {
+  background-color: #F8FAFC;         /* Fundo cinza muito claro */
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--cor-primaria); /* Barra lateral a Azul Douro */
+  border-radius: 6px;
+  margin: 1.5rem 0;
+}
+
+nav[aria-label="Índice do Artigo"] h3 {
+  color: var(--cor-primaria);       /* Azul Douro #1A365D */
+  margin-bottom: 0.75rem;
+}
+
+nav[aria-label="Índice do Artigo"] ol li a {
+  color: var(--cor-primaria);       /* Cor das ligações do índice */
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav[aria-label="Índice do Artigo"] ol li a:hover,
+nav[aria-label="Índice do Artigo"] ol li a:focus {
+  color: #975A16;                   /* Dourado ao passar o rato ou focar */
+  text-decoration: underline;
+}
+
+/* 4. Tipografia e Títulos (Regras 8 a 10) */
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: var(--cor-primaria);
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+}
+
+/* 5. Elementos Multimédia e Imagens (Regra 11) */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--raio-borda);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  margin: 1.5rem auto;
+}
+
+/* 6. Tabelas de Conteúdo (Regras 12 e 13) */
+
+caption {
+  font-size: 1.5rem;
+  display: table-caption;
+  text-align: center;
+  unicode-bidi: isolate;
+}
+
+
+table {
+ width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.5rem 0;
+  background-color: var(--cor-branca);
+  border-radius: var(--raio-borda);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+th, td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+th {
+  background-color: var(--cor-primaria); /* Azul Douro #1A365D */
+  color: var(--cor-branca);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+}
+
+/* Efeito Zébra alternado para facilitar a leitura */
+tbody tr:nth-child(even) {
+  background-color: #F8FAFC;
+}
+
+/* Destaque ao passar o rato na tabela */
+tbody tr:hover {
+  background-color: #EDF2F7;
+}
+
+/* Retira a borda do último elemento */
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 7. Formulários e Acessibilidade de Foco (Regras 14 a 16) */
+form {
+  max-width: 900px;           
+  margin: 2rem auto;          /* Centra na página */
+  padding: 1.5rem 2rem;       /* Reduz a margem/espaço interno */
+  background-color: var(--cor-branca);
+  border-radius: var(--raio-borda);
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Espaçamento uniforme entre rótulos e campos */
+form label {
+  display: block;
+  font-weight: 600;
+  color: var(--cor-primaria);
+  margin-top: 1rem;           /* Distância constante em relação ao campo anterior */
+  margin-bottom: 0.35rem;     /* Distância constante em relação à caixa de texto abaixo */
+}
+
+/* Garante que o primeiro label não ganha margem no topo */
+form label:first-of-type {
+  margin-top: 0;
+}
+
+/* Caixas de texto e seleções com 100% de largura */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 2px solid #CBD5E0;
+  border-radius: 8px;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  margin-bottom: 0;           /* Espaçamento gerido apenas pelas margens do label */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+/* Foco interativo e acessível (WCAG 2.2) */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--cor-primaria);
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+  background-color: var(--cor-branca);
+}
+
+/* Botão de envio formatado com a cor primária */
+button, input[type="submit"] {
+  display: inline-block;
+  background-color: var(--cor-primaria);
+  color: var(--cor-branca);
+  font-weight: 700;
+  padding: 0.85rem 1.75rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover, input[type="submit"]:hover {
+  background-color: #102A43; /* Tom de azul ligeiramente mais escuro */
+}
+
+button:active, input[type="submit"]:active {
+  transform: scale(0.98);
+}
+/* Força a checkbox e o texto a ficarem na mesma linha horizontal */
+form label.campo-checkbox {
+  display: flex !important;       /* Garante alinhamento na mesma linha */
+  flex-direction: row;            /* Coloca a caixinha antes do texto */
+  align-items: center;            /* Centra a caixinha verticalmente em relação à frase */
+  gap: 0.6rem;                    
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: normal;            
+  cursor: pointer;
+}
+
+/* Tamanho e ajuste da caixa de verificação */
+form label.campo-checkbox input[type="checkbox"] {
+  width: 1.2rem !important;       
+  height: 1.2rem !important;
+  margin: 0 !important;           
+  cursor: pointer;
+  accent-color: var(--cor-primaria); /* Cor do visto a Azul Douro */
+}
+/* 8. Rodapé (Regra 17) */
+footer {
+  background-color: var(--cor-granito);
+  color: var(--cor-branca);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.875rem;
+  margin-top: 2rem;
+}
+
+footer a {
+  color: var(--cor-branca);
+  text-decoration: underline;
+}
+
+/* 
+  Mobile-First, Acessibilidade e Responsividade
+*/
+
+/* 1. Estilos Base (Mobile-First: por defeito para telemóveis a partir de 360px) */
+html, body {
+  overflow-x: hidden; /* Garante que não há scroll horizontal a 360px */
+}
+
+/* Requisito E5 (Ponto 5): Alvos de toque com pelo menos 24x24px CSS */
+a, 
+button, 
+input[type="checkbox"], 
+input[type="radio"], 
+select,
+.btn {
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Ponto de Rutura 1 — Ecrãs Médios / Tablets */
+@media (min-width: 481px) {
+  body {
+    font-size: 1rem;
+  }
+}
+
+/* Ponto de Rutura 2 — Desktops / Portáteis */
+@media (min-width: 769px) {
+  main {
+    padding: 2rem;
+  }
+}
+
+/* Ponto de Rutura 3 — Ecrãs Largos (1280px+) */
+@media (min-width: 1025px) {
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+/* 
+  FLEXBOX NA NAVEGAÇÃO E CSS GRID
+*/
+
+/* --- Flexbox no Menu de Navegação (<nav>) --- */
+/* Em Mobile: os links do menu ficam empilhados em coluna */
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* --- CSS Grid na Grelha de Conteúdos (.grid-cards ou .galeria) --- */
+/* Em Mobile: os cartões ficam numa única coluna */
+.grid-cards, 
+.galeria {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+
+/*RESPONSIVIDADE */
+
+/*  tablets (min-width 481px) */
+@media (min-width: 481px) {
+  /* Flexbox: Menu passa a linha horizontal */
+  nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Grid: Grelha passa para 2 colunas */
+  .grid-cards, 
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/*  desktops (min-width 769px) */
+@media (min-width: 769px) {
+  /* Grid: Grelha passa para 3 colunas */
+  .grid-cards, 
+  .galeria {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* IMAGENS RESPONSIVAS E PADRONIZAÇÃO */
+
+/* Regra Global: impede que as imagens ultrapassem o ecrã */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Padronização exata do tamanho de todas as imagens em cartões/galerias */
+.card img, 
+.galeria img, 
+figure img,
+main img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
+
+
+
 /* PERSONALIZAÇÕES BOOTSTRAP v5.3.3 — DESCOBRIR GAIA E PORTO
    Ficheiro separado para customizar componentes sem alterar a framework
  */

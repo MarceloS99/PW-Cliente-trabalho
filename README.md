@@ -30,14 +30,29 @@ Trabalho Prático de Programação Web – Cliente (ISLA Gaia): Guia turístico 
 
 O portal é composto por **7 páginas HTML5 semânticas** (`index.html`, `monumentos.html`, `gastronomia.html`, `roteiros.html`, `contactos.html`, `acessibilidade.html` e `comparacao.html`), complementadas por folhas de estilo personalizadas (`estilos.css` e `bootstrap-custom.css`) e interatividade em JavaScript (`script.js`).
 
-### Framework CSS Adotada (Etapa 6)
-* **Framework:** Bootstrap
-* **Versão:** v5.3.3
-* **Método de integração:** CDN oficial (jsDelivr) com CSS e Bundle JS, mantendo ficheiro de personalização separado (`bootstrap-custom.css`) sem alterar o código-fonte da framework.
+---
+
+## 4. Framework CSS Adotada e Integração (jsDelivr CDN)(Etapa 6)
+
+•⁠  ⁠*Framework:* Bootstrap
+•⁠  ⁠*Versão:* v5.3.3
+•⁠  ⁠*Método de Integração:* CDN oficial *jsDelivr* (⁠ https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css ⁠ e ⁠ bootstrap.bundle.min.js ⁠), complementada por uma única folha de estilos personalizada (⁠ bootstrap-custom.css ⁠).
+
+#### Justificação Técnica da Escolha do jsDelivr
+A integração do Bootstrap v5.3.3 através da rede de distribuição de conteúdos oficial *jsDelivr* fundamenta-se nos seguintes critérios técnicos:
+
+•⁠  ⁠*Fonte Oficial e Estabilidade:* O jsDelivr é o servidor CDN oficial recomendado pela documentação do Bootstrap, garantindo disponibilidade contínua e bloqueio de versão (⁠ @5.3.3 ⁠) para evitar que atualizações futuras quebrem o layout do portal.
+
+•⁠  ⁠*Desempenho e Cache Global:* A entrega dos ficheiros em formato minificado (⁠ .min.css ⁠ e ⁠ .bundle.min.js ⁠) a partir de servidores geograficamente próximos reduz o tempo de carregamento e tira partido da cache partilhada dos navegadores, contribuindo diretamente para pontuações $\ge 90$ no Google Lighthouse.
+
+•⁠  ⁠*Separação de Responsabilidades:* Ao carregar a framework externamente e concentrar todas as regras visuais do grupo num único ficheiro local (⁠ bootstrap-custom.css ⁠), garante-se que o código-fonte original do Bootstrap permanece intacto e o repositório GitHub se mantém leve e organizado.
+
+•⁠  ⁠*Segurança e Integridade (⁠ SRI ⁠):* As etiquetas de importação incluem validação criptográfica Subresource Integrity (⁠ integrity="sha384-..." ⁠), assegurando ao navegador que os ficheiros transferidos são autênticos e não sofreram adulterações.
+
 
 ---
 
-## 4. Funcionalidades JavaScript Implementadas (Etapa E8)
+## 5. Funcionalidades JavaScript Implementadas (Etapa E8)
 
 O ficheiro `script.js` implementa quatro funcionalidades interativas sem erros na consola:
 
@@ -48,7 +63,7 @@ O ficheiro `script.js` implementa quatro funcionalidades interativas sem erros n
 
 ---
 
-## 5. Instruções de Utilização e Execução
+## 6. Instruções de Utilização e Execução
 
 ### Acesso Online (Recomendado)
 1. Aceder diretamente ao portal publicado em: `https://descobrirgaiaporto.vercel.app`
@@ -66,7 +81,7 @@ O ficheiro `script.js` implementa quatro funcionalidades interativas sem erros n
 
 ---
 
-## 6. Histórico de Versões (Etapas do Projeto)
+## 7. Histórico de Versões (Etapas do Projeto)
 
 * **v1.0 (E1 – E3 — 09/10 a 16/10):** Planeamento inicial, sitemap, wireframes, guia de estilo e estrutura base HTML5 semântica (`index.html`, `monumentos.html`, `gastronomia.html`, `roteiros.html`, `contactos.html`, `acessibilidade.html`).
 * **v2.0 (E4 – E5 — 22/10 a 30/10):** Criação da folha de estilos `estilos.css`, arquitetura *Mobile-First*, layouts com Flexbox/CSS Grid e validações W3C HTML/CSS sem erros.
@@ -75,12 +90,12 @@ O ficheiro `script.js` implementa quatro funcionalidades interativas sem erros n
 
 ---
 
-## 7. Metodologia de Trabalho Colaborativo e Contribuições
+## 8. Metodologia de Trabalho Colaborativo e Contribuições
 
 Todo o portal web e o artigo científico associado (*Avaliação Empírica do Contributo da IA na Geração de Texto Alternativo para Leitores de Ecrã*) foram concebidos, discutidos e desenvolvidos **em conjunto por todos os elementos do grupo**, com partilha contínua de ideias e decisões em todas as partes do projeto. Para efeitos de organização técnica e gestão dos *commits* no repositório Git, a execução principal foi distribuída da seguinte forma:
 
 * **Marcelo Sousa (a22502530):** Implementação da página inicial (`index.html`), planeamento, sitemap, guia de estilo, desenvolvimento da folha de estilos base (`estilos.css`), componentes Bootstrap e organização do `README.md`.
 * **João Teixeira (a22509201):** Implementação das páginas `monumentos.html`, `acessibilidade.html` e `comparacao.html`, estrutura *Mobile-First* com Bootstrap e desenvolvimento das funcionalidades JavaScript (`script.js`).
-* **Eurico Cunha (a22509399):** Implementação das páginas `gastronomia.html`, `roteiros.html` e `contactos.html`, formatações responsivas para dispositivos móveis, validações técnicas e documento de decisão da framework (`decisao_framework.md`).
-* **Diogo Cruz (a22506634):** Validações W3C, redação e estruturação do `README.md`, implementação de layouts com Flexbox, integração da grelha e componentes Bootstrap v5.3.3 em `index.html` e `monumentos.html`, elaboração do sitemap e wireframes.
-* **Trabalho Conjunto (Todos os Elementos):** Redação, revisão e validação empírica do artigo científico em PDF, definição da arquitetura global do portal, testes de acessibilidade e revisão cruzada de todas as etapas.
+* **Eurico Cunha (a22509399):** Implementação das páginas `gastronomia.html`, `roteiros.html`, formatações responsivas para dispositivos móveis, validações técnicas e documento de decisão da framework (`decisao_framework.md`).
+* **Diogo Cruz (a22506634):** Implementação da página `contactos.html`, validações W3C, redação e estruturação do `README.md`, implementação de layouts com Flexbox, integração da grelha e componentes Bootstrap v5.3.3 em `index.html` e `monumentos.html`, elaboração do sitemap e wireframes.
+* **Trabalho Conjunto (Todos os Elementos):** Realização de todas as etapas dividindo-as em commits individuais, redação, revisão e validação empírica do artigo científico em PDF, definição da arquitetura global do portal, testes de acessibilidade e revisão cruzada de todas as etapas.
